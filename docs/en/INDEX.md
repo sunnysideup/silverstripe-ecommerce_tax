@@ -67,3 +67,8 @@ you can usually find some examples of config options (if any).
 
 
 
+
+## Outstanding issues (Silverstripe 6 review)
+
+- composer.json: `sunnysideup/ecommerce` (old constraint `^5.0-dev`) has no Silverstripe 6 compatible release; the module extends its classes and cannot work without it - major.
+- _dev/Zip2Tax.php: legacy `mysql_*` code with interpolated SQL; excluded from manifest, not used - minor.
