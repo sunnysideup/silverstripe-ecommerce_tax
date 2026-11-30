@@ -260,12 +260,7 @@ class Calculator
                     $this->debugMessage .= '<hr />There is a current live country: ' . $countryCode;
                 }
 
-                self::$current_tax_objects = GSTTaxModifierOptions::get()->where("(\"CountryCode\" = '" . $countryCode . "' OR \"AppliesToAllCountries\" = 1) AND \"DoesNotApplyToAllProducts\" = 0");
-                GSTTaxModifierOptions::get()
-                    ->where(
-                        "(\"CountryCode\" = '" . $countryCode . "' OR \"AppliesToAllCountries\" = 1) AND \"DoesNotApplyToAllProducts\" = 0"
-                    )
-                ;
+                self::$current_tax_objects = GSTTaxModifierOptions::get()->where(['("CountryCode" = ? OR "AppliesToAllCountries" = 1) AND "DoesNotApplyToAllProducts" = 0' => [$countryCode]]);
                 if (self::$current_tax_objects->exists()) {
                     $this->GSTTaxModifierOptions()->addMany(self::$current_tax_objects->columnUnique());
                     if ($this->IsDebug()) {
