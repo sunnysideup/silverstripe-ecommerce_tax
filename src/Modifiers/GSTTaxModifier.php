@@ -423,9 +423,7 @@ class GSTTaxModifier extends OrderModifier
             }
         }
 
-        if (null === self::$default_tax_objects_rate) {
-            self::$default_tax_objects_rate = $this->workOutSumRate(self::$default_tax_objects);
-        }
+        self::$default_tax_objects_rate ??= $this->workOutSumRate(self::$default_tax_objects);
 
         return self::$default_tax_objects;
     }
@@ -470,9 +468,7 @@ class GSTTaxModifier extends OrderModifier
             }
         }
 
-        if (null === self::$current_tax_objects_rate) {
-            self::$current_tax_objects_rate = $this->workOutSumRate(self::$current_tax_objects);
-        }
+        self::$current_tax_objects_rate ??= $this->workOutSumRate(self::$current_tax_objects);
 
         return self::$current_tax_objects;
     }
@@ -931,7 +927,7 @@ class GSTTaxModifier extends OrderModifier
                 return $this->LiveRawTableValue();
             }
 
-            if (Config::inst()->get(GSTTaxModifier::class, 'alternative_country_prices_already_include_their_own_tax') && ! ($order->hasMethod('TaxExempt') && true === $order->TaxExempt())) {
+            if (Config::inst()->get(GSTTaxModifier::class, 'alternative_country_prices_already_include_their_own_tax') && (!$order->hasMethod('TaxExempt') || true !== $order->TaxExempt())) {
                 return 0;
             }
 
